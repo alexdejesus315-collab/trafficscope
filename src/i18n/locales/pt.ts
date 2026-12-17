@@ -52,6 +52,7 @@ export const pt = {
   'dashboard.compareMode': 'Modo Comparar',
   'dashboard.aiInsights': 'Insights da IA',
   'domainInput.hero.title': 'Comece por adicionar um domínio',
+  'domainInput.hero.animatedMessage': 'Saiba agora como está o tráfego web do seu site',
   'domainInput.hero.subtitle': 'Introduza um ou mais websites para comparar estimativas de tráfego, SEO e tecnologia.',
   'domainInput.hero.suggestedLabel': 'Experimenta:',
   'domainInput.placeholder': 'Digite um ou mais domínios...',

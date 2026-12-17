@@ -4,6 +4,7 @@ import { RefreshCw, ArrowUp, X, Activity, FlaskConical } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { useLanguage } from '../context/LanguageContext';
+import Logo from './Logo';
 
 interface AiInsightsModalProps {
   domain: string;
@@ -245,8 +246,7 @@ export const AiInsightsModal: React.FC<AiInsightsModalProps> = ({
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-3 shrink-0">
         <div className="flex items-center gap-2 min-w-0">
-          <Activity className="h-4 w-4 text-foreground shrink-0" />
-          <h2 className="text-sm font-semibold uppercase tracking-[0.2em] text-foreground truncate">TrafficScope</h2>
+          <Logo className="h-5 text-foreground" />
           {isSynthetic && <SyntheticBadge className="ml-1" t={t} />}
         </div>
         <div className="flex items-center gap-1">

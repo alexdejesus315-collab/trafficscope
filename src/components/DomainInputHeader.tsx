@@ -1,9 +1,12 @@
-import React, { useState } from 'react';
-import { Search, Plus, X, Layers, Activity } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Search, Plus, X, Layers } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { useLanguage } from '../context/LanguageContext';
+import TextoAnimado from './TextoAnimado';
+
+const animatedDomains = ['google.com', 'amazon.com', 'netflix.com'];
 
 interface DomainInputHeaderProps {
   selectedDomains: string[];
@@ -29,6 +32,41 @@ export const DomainInputHeader: React.FC<DomainInputHeaderProps> = ({
   const { t } = useLanguage();
   const [inputValue, setInputValue] = useState('');
   const isEmpty = selectedDomains.length === 0;
+  const [animatedPlaceholder, setAnimatedPlaceholder] = useState('');
+
+  useEffect(() => {
+    if (!isEmpty || inputValue) {
+      setAnimatedPlaceholder('');
+      return;
+    }
+
+    let domainIndex = 0;
+    let characterIndex = 0;
+    let deleting = false;
+    let timeoutId: ReturnType<typeof setTimeout>;
+
+    const tick = () => {
+      const domain = animatedDomains[domainIndex];
+      characterIndex += deleting ? -1 : 1;
+      setAnimatedPlaceholder(domain.slice(0, characterIndex));
+
+      if (!deleting && characterIndex === domain.length) {
+        deleting = true;
+        timeoutId = setTimeout(tick, 1000);
+        return;
+      }
+
+      if (deleting && characterIndex === 0) {
+        deleting = false;
+        domainIndex = (domainIndex + 1) % animatedDomains.length;
+      }
+
+      timeoutId = setTimeout(tick, deleting ? 45 : 85);
+    };
+
+    timeoutId = setTimeout(tick, 250);
+    return () => clearTimeout(timeoutId);
+  }, [inputValue, isEmpty]);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -50,25 +88,23 @@ export const DomainInputHeader: React.FC<DomainInputHeaderProps> = ({
     return (
       <div className="bg-background text-foreground min-h-[60vh] flex items-center justify-center px-4">
         <div className="w-full max-w-2xl text-center">
-          <div className="inline-flex items-center justify-center h-12 w-12 rounded-full bg-brand/10 mb-5">
-            <Activity className="h-6 w-6 text-brand" />
-          </div>
+          <TextoAnimado texto={t('domainInput.hero.animatedMessage')} />
 
-          <h1 className="text-3xl sm:text-4xl font-bold text-foreground tracking-tight">
+          <h1 className="entra text-3xl sm:text-4xl font-bold text-foreground tracking-tight" style={{ animationDelay: '0.2s' }}>
             {t('domainInput.hero.title')}
           </h1>
-          <p className="text-sm sm:text-base text-muted-foreground mt-3">
+          <p className="entra text-sm sm:text-base text-muted-foreground mt-3" style={{ animationDelay: '0.4s' }}>
             {t('domainInput.hero.subtitle')}
           </p>
 
-          <form onSubmit={handleSearchSubmit} className="relative mt-8">
-            <div className="relative flex items-center bg-muted rounded-2xl p-1.5 transition-shadow focus-within:ring-2 focus-within:ring-primary/30">
+          <form onSubmit={handleSearchSubmit} className="entra relative mt-8" style={{ animationDelay: '0.6s' }}>
+            <div className="pulsa relative flex items-center rounded-2xl border border-border bg-muted p-1.5 transition-shadow focus-within:ring-2 focus-within:ring-primary/30">
               <Search className="absolute left-5 h-5 w-5 text-muted-foreground pointer-events-none z-10" />
               <Input
                 type="text"
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
-                placeholder={t('domainInput.placeholder')}
+                placeholder={animatedPlaceholder}
                 className="pl-12 pr-28 py-3 h-auto text-sm sm:text-base rounded-xl border-0 shadow-none bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0"
                 autoFocus
               />
@@ -84,13 +120,14 @@ export const DomainInputHeader: React.FC<DomainInputHeaderProps> = ({
           </form>
 
           <div className="flex flex-wrap items-center justify-center gap-2 mt-5">
-            <span className="text-xs text-muted-foreground">{t('domainInput.hero.suggestedLabel')}</span>
-            {suggestedDomains.map((d) => (
+            <span className="entra text-xs text-muted-foreground" style={{ animationDelay: '0.8s' }}>{t('domainInput.hero.suggestedLabel')}</span>
+            {suggestedDomains.map((d, index) => (
               <button
                 key={d}
                 type="button"
                 onClick={() => onAddDomain(d)}
-                className="text-xs font-mono px-3 py-1 rounded-full bg-muted text-muted-foreground hover:text-link-hover transition-all"
+                className="entra text-xs font-mono px-3 py-1 rounded-full bg-muted text-muted-foreground hover:text-link-hover transition-all"
+                style={{ animationDelay: `${0.8 + index * 0.15}s` }}
               >
                 {d}
               </button>

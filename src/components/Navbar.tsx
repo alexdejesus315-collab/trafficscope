@@ -2,7 +2,7 @@ import React, { useRef, useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { User } from '@supabase/supabase-js';
 import {
-  Activity, LogOut, ChevronDown, Info, HelpCircle, Shield, FileText, Mail,
+  LogOut, ChevronDown, Info, HelpCircle, Shield, FileText, Mail,
   Instagram, Linkedin, Twitter, Facebook, Zap, Battery, BatteryWarning,
   BatteryCharging, UserCircle, TestTube2, ShoppingCart, Search, ArrowRight,
   Bell, CheckCheck, History, PenSquare, Menu, X,
@@ -19,6 +19,8 @@ import { Newspaper, Megaphone } from 'lucide-react';
 import { supabase } from '../lib/supabaseClient';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { Pagination } from './Pagination';
+import LogoLupa from './LogoLupa';
+import Logo from './Logo';
 
 const LAST_SEEN_BLOG_KEY = 'trafficscope_last_seen_blog';
 const LAST_SEEN_NEWS_KEY = 'trafficscope_last_seen_news';
@@ -235,17 +237,9 @@ const [isAdManagerOpen, setIsAdManagerOpen] = useState(false);
     <header className="sticky top-0 z-[60] bg-sidebar/95 backdrop-blur-md text-sidebar-foreground">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         <a href="/" className="flex items-center gap-3 hover:opacity-80 transition-opacity shrink-0">
-          <span className="sm:hidden flex h-9 w-9 items-center justify-center rounded-full bg-sidebar-accent shrink-0">
-            <Activity className="h-4 w-4 text-sidebar-foreground" />
-          </span>
+          <LogoLupa className="h-9 w-auto shrink-0 text-sidebar-foreground sm:hidden" lineColor="var(--sidebar)" />
           <div className="hidden sm:block">
-            <div className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.3em] text-sidebar-foreground">
-              <Activity className="h-4 w-4 text-sidebar-foreground" />
-              TrafficScope
-            </div>
-            <p className="text-[11px] text-sidebar-foreground/60 hidden sm:block mt-0.5 leading-tight">
-              {t('nav.tagline')}
-            </p>
+            <Logo className="h-6 text-sidebar-foreground" />
           </div>
           <span className="sr-only">TrafficScope</span>
         </a>
@@ -254,7 +248,6 @@ const [isAdManagerOpen, setIsAdManagerOpen] = useState(false);
           <div className="hidden lg:block">
             <LanguageSwitcher />
           </div>
-
           <div className="flex items-center gap-1 sm:gap-2 relative min-w-0">
             {/* 1. Blog */}
             <Button

@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { House, Activity } from 'lucide-react';
+import { House } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { LanguageSwitcher } from './LanguageSwitcher';
+import Logo from './Logo';
 
 interface CompanyPagePanelProps {
   title: string;
@@ -27,12 +28,8 @@ export function CompanyPagePanel({ title, children }: CompanyPagePanelProps) {
       {/* Header igual ao Blog */}
       <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/50">
         <div className="max-w-6xl mx-auto px-4 h-16 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center">
-          <Link to="/" className="flex min-w-0 flex-col gap-0.5 text-foreground">
-            <span className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.1em] sm:tracking-[0.3em]">
-              <Activity className="h-4 w-4" />
-              TrafficScope
-            </span>
-            <span className="hidden sm:block text-[11px] text-muted-foreground leading-tight">{t('nav.tagline')}</span>
+          <Link to="/" className="flex min-w-0 items-center text-foreground">
+            <Logo className="h-5 text-foreground" />
           </Link>
           <Link
             to="/"

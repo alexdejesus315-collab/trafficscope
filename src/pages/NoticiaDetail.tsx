@@ -7,8 +7,8 @@ import remarkGfm from 'remark-gfm';
 import rehypeRaw from 'rehype-raw';
 import { useAuth } from '../hooks/useAuth';
 import { isOwner } from '../lib/ownerConfig';
-import { Trash2, House, Activity, Calendar, ExternalLink, Radio, PlayCircle, Newspaper, ArrowRight, PenSquare } from 'lucide-react';import { useLanguage } from '../context/LanguageContext';
-import { LanguageSwitcher } from '../components/LanguageSwitcher';
+import { Trash2, Calendar, ExternalLink, Radio, PlayCircle, Newspaper, ArrowRight, PenSquare } from 'lucide-react';import { useLanguage } from '../context/LanguageContext';
+import { SectionHeader } from '../components/SectionHeader';
 import ArticleEditor from '../components/ArticleEditor';
 import { getCategoryLabel } from '../lib/newsCategoryLabels';export default function NoticiaDetail() {
   const { slug } = useParams();
@@ -116,47 +116,30 @@ import { getCategoryLabel } from '../lib/newsCategoryLabels';export default func
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      {/* Header */}
-      <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/50">
-        <div className="max-w-4xl mx-auto px-4 h-16 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center">
-          <a href="/" className="flex min-w-0 flex-col gap-0.5 text-foreground">
-            <span className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.1em] sm:tracking-[0.3em]">
-              <Activity className="h-4 w-4" />
-              TrafficScope
-            </span>
-            <span className="hidden sm:block text-[11px] text-muted-foreground leading-tight">{t('nav.tagline')}</span>
-          </a>
-          <Link
-            to="/"
-            aria-label="Página inicial"
-            title="Página inicial"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-foreground hover:text-foreground hover:bg-muted transition-colors"
-          >
-            <House className="h-4 w-4" />
-          </Link>
-          <div className="flex min-w-0 items-center justify-end gap-3">
-            <LanguageSwitcher />
-            {showDeleteButton && (
-            <>
-              <button
-                onClick={() => setIsEditing(true)}
-                className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-link-hover transition-colors"
-              >
-                <PenSquare className="h-3.5 w-3.5" />
-                Editar
-              </button>
-              <button
-                onClick={handleDelete}
-                className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-destructive transition-colors"
-              >
-                <Trash2 className="h-3.5 w-3.5" />
-                {t('newsDetail.deleteButton')}
-              </button>
-            </>
-            )}
+      <SectionHeader
+        section="news"
+        isTranslating={isTranslating}
+        actions={showDeleteButton && (
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => setIsEditing(true)}
+              aria-label="Editar notícia"
+              className="flex h-9 w-9 items-center justify-center rounded-full text-sidebar-foreground transition-colors hover:bg-sidebar-accent/70 sm:h-auto sm:w-auto sm:gap-1.5 sm:px-2 sm:py-1.5 sm:text-xs sm:font-medium"
+            >
+              <PenSquare className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Editar</span>
+            </button>
+            <button
+              onClick={handleDelete}
+              aria-label={t('newsDetail.deleteButton')}
+              className="flex h-9 w-9 items-center justify-center rounded-full text-sidebar-foreground transition-colors hover:bg-destructive/20 hover:text-destructive sm:h-auto sm:w-auto sm:gap-1.5 sm:px-2 sm:py-1.5 sm:text-xs sm:font-medium"
+            >
+              <Trash2 className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">{t('newsDetail.deleteButton')}</span>
+            </button>
           </div>
-        </div>
-      </header>
+        )}
+      />
 
       {/* Hero */}
       <div className="relative w-full overflow-hidden bg-muted">

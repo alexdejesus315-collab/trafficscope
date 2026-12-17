@@ -4,9 +4,9 @@ import { supabase } from '../lib/supabaseClient';
 import { NewsItem } from '../types/news';
 import { useAuth } from '../hooks/useAuth';
 import { isOwner } from '../lib/ownerConfig';
-import { Trash2, House, Activity, Calendar, ImageOff, PlayCircle, Radio, Newspaper } from 'lucide-react';
+import { Trash2, Calendar, ImageOff, PlayCircle, Radio, Newspaper } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import { LanguageSwitcher } from '../components/LanguageSwitcher';
+import { SectionHeader } from '../components/SectionHeader';
 import { getCategoryLabel } from '../lib/newsCategoryLabels';
 import { Pagination } from '../components/Pagination';
 
@@ -66,29 +66,7 @@ export default function Noticias() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      {/* Header */}
-      <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/50">
-        <div className="max-w-6xl mx-auto px-4 h-16 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center">
-          <a href="/" className="flex min-w-0 flex-col gap-0.5 text-foreground">
-            <span className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.1em] sm:tracking-[0.3em]">
-              <Activity className="h-4 w-4" />
-              TrafficScope
-            </span>
-            <span className="hidden sm:block text-[11px] text-muted-foreground leading-tight">{t('nav.tagline')}</span>
-          </a>
-          <Link
-            to="/"
-            aria-label="Página inicial"
-            title="Página inicial"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
-          >
-            <House className="h-4 w-4" />
-          </Link>
-          <div className="flex min-w-0 justify-end">
-            <LanguageSwitcher />
-          </div>
-        </div>
-      </header>
+      <SectionHeader section="news" />
 
       <main className="max-w-6xl mx-auto px-4 py-10">
         {/* Hero Section */}

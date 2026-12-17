@@ -1,47 +1,48 @@
+@import "@fontsource-variable/geist";
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #E4EAE9;
-  --footer: #123832;
-  --foreground: #202124;
-  --card: #FFFFFF;
-  --card-foreground: #202124;
-  --popover: #FFFFFF;
-  --popover-foreground: #202124;
-  --primary: #202124;
-  --primary-foreground: #FFFFFF;
-  --brand: #2AC6B2;
-  --link: #1A73E8;
-  --link-hover: #174EA6;
-  --secondary: #EEF3F2;
-  --secondary-foreground: #202124;
-  --muted: #EEF3F2;
-  --muted-foreground: #5F6368;
-  --accent: #E6F4EA;
-  --accent-foreground: #202124;
+  --background: #F7EBCB;
+  --footer: #4A2144;
+  --foreground: #4A2144;
+  --card: #FFF8E7;
+  --card-foreground: #4A2144;
+  --popover: #FFF8E7;
+  --popover-foreground: #4A2144;
+  --primary: #22C55E;
+  --primary-foreground: #251522;
+  --brand: #22C55E;
+  --link: #4A2144;
+  --link-hover: #32162E;
+  --secondary: #F2E3BD;
+  --secondary-foreground: #4A2144;
+  --muted: #F2E3BD;
+  --muted-foreground: #705A6D;
+  --accent: #22C55E;
+  --accent-foreground: #251522;
   --destructive: #D93025;
   --destructive-foreground: #FFFFFF;
-  --border: #CBD5D3;
-  --input: #EEF3F2;
-  --ring: #2AC6B2;
-  --scrollbar-thumb: #748A85;
-  --scrollbar-thumb-hover: #5F6368;
-  --scrollbar-track: #E4EAE9;
-  --chart-1: #34A853;
-  --chart-2: #D93025;
-  --chart-3: #4285F4;
-  --chart-4: #F9AB00;
-  --chart-5: #1A73E8;
-  --sidebar: #E4EAE9;
-  --sidebar-foreground: #202124;
-  --sidebar-primary: #202124;
-  --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: #E6F4EA;
-  --sidebar-accent-foreground: #202124;
-  --sidebar-border: #CBD5D3;
-  --sidebar-ring: #2AC6B2;
+  --border: #E0D1AC;
+  --input: #FFF8E7;
+  --ring: #22C55E;
+  --scrollbar-thumb: #8A6A83;
+  --scrollbar-thumb-hover: #4A2144;
+  --scrollbar-track: #F2E3BD;
+  --chart-1: #22C55E;
+  --chart-2: #4A2144;
+  --chart-3: #8A6A83;
+  --chart-4: #86B95B;
+  --chart-5: #6A3A61;
+  --sidebar: #4A2144;
+  --sidebar-foreground: #F7EBCB;
+  --sidebar-primary: #22C55E;
+  --sidebar-primary-foreground: #251522;
+  --sidebar-accent: #22C55E;
+  --sidebar-accent-foreground: #251522;
+  --sidebar-border: #704D69;
+  --sidebar-ring: #22C55E;
   --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
@@ -65,45 +66,45 @@
 }
 
 .dark {
-  --background: #1B1C1F;
-  --footer: #121315;
-  --foreground: #E8EAED;
-  --card: #2D2E31;
-  --card-foreground: #E8EAED;
-  --popover: #2D2E31;
-  --popover-foreground: #E8EAED;
-  --primary: #FFFFFF;
-  --primary-foreground: #202124;
-  --brand: #2AC6B2;
-  --link: #8AB4F8;
-  --link-hover: #AECBFA;
-  --secondary: #3C4043;
-  --secondary-foreground: #E8EAED;
-  --muted: #3C4043;
-  --muted-foreground: #9AA0A6;
-  --accent: #1E3A2A;
-  --accent-foreground: #E8EAED;
+  --background: #251B24;
+  --footer: #180F18;
+  --foreground: #F7EBCB;
+  --card: #352A33;
+  --card-foreground: #F7EBCB;
+  --popover: #352A33;
+  --popover-foreground: #F7EBCB;
+  --primary: #22C55E;
+  --primary-foreground: #251522;
+  --brand: #22C55E;
+  --link: #F7EBCB;
+  --link-hover: #22C55E;
+  --secondary: #40343E;
+  --secondary-foreground: #F7EBCB;
+  --muted: #40343E;
+  --muted-foreground: #C6B8C2;
+  --accent: #22C55E;
+  --accent-foreground: #251522;
   --destructive: #F28B82;
   --destructive-foreground: #202124;
-  --border: #3C4043;
-  --input: #3C4043;
-  --ring: #2AC6B2;
-  --scrollbar-thumb: #74787D;
-  --scrollbar-thumb-hover: #9AA0A6;
-  --scrollbar-track: #1B1C1F;
-  --chart-1: #81C995;
-  --chart-2: #F28B82;
-  --chart-3: #8AB4F8;
-  --chart-4: #FDD663;
-  --chart-5: #AECBFA;
-  --sidebar: #202124;
-  --sidebar-foreground: #E8EAED;
-  --sidebar-primary: #FFFFFF;
-  --sidebar-primary-foreground: #202124;
-  --sidebar-accent: #3C4043;
-  --sidebar-accent-foreground: #E8EAED;
-  --sidebar-border: #3C4043;
-  --sidebar-ring: #2AC6B2;
+  --border: #564552;
+  --input: #40343E;
+  --ring: #22C55E;
+  --scrollbar-thumb: #8A6A83;
+  --scrollbar-thumb-hover: #C6B8C2;
+  --scrollbar-track: #251B24;
+  --chart-1: #22C55E;
+  --chart-2: #F7EBCB;
+  --chart-3: #8A6A83;
+  --chart-4: #86B95B;
+  --chart-5: #C6B8C2;
+  --sidebar: #180F18;
+  --sidebar-foreground: #F7EBCB;
+  --sidebar-primary: #22C55E;
+  --sidebar-primary-foreground: #251522;
+  --sidebar-accent: #22C55E;
+  --sidebar-accent-foreground: #251522;
+  --sidebar-border: #564552;
+  --sidebar-ring: #22C55E;
   --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
@@ -220,4 +221,20 @@
   .prose img {
     @apply max-h-80 w-full object-cover rounded-xl;
   }
+}
+
+@keyframes entrar {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulsar-borda {
+  50% { border-color: var(--brand); }
+}
+
+.entra { animation: entrar 0.6s ease-out both; }
+.pulsa { animation: pulsar-borda 2.5s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .entra, .pulsa { animation: none; }
 }

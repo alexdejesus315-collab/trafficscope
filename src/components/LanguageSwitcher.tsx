@@ -39,7 +39,7 @@ export const LanguageSwitcher: React.FC = () => {
       <button
         ref={toggleRef}
         onClick={() => setIsOpen((v) => !v)}
-        className="flex items-center gap-2 !text-sidebar-foreground text-sm font-semibold rounded-full px-3 py-2 hover:!bg-muted hover:!text-link-hover transition-all duration-200"
+        className="flex items-center gap-2 border border-border bg-popover !text-foreground text-sm font-semibold rounded-full px-3 py-2 shadow-sm hover:!bg-muted hover:!text-link-hover transition-all duration-200 max-[360px]:gap-1 max-[360px]:px-2 max-[360px]:py-1.5"
         aria-expanded={isOpen}
         aria-label="Selecionar idioma"
       >

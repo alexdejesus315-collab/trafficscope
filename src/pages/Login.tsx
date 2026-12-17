@@ -1,8 +1,10 @@
 import React from 'react';
-import { Activity, ArrowUpRight, BarChart3, Globe2 } from 'lucide-react';
+import { ArrowUpRight, BarChart3, Globe2 } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
 import { Button } from '@/components/ui/button';
 import { useLanguage } from '../context/LanguageContext';
+import LogoLupa from '../components/LogoLupa';
+import Logo from '../components/Logo';
 
 export default function Login() {
   const { signInWithGoogle } = useAuth();
@@ -20,12 +22,7 @@ export default function Login() {
           <div aria-hidden="true" className="absolute -right-12 -top-8 h-48 w-48 rounded-full border border-white/10" />
           <div aria-hidden="true" className="absolute -bottom-32 -left-28 h-80 w-80 rounded-full bg-brand/10 blur-2xl" />
 
-          <div className="relative inline-flex w-fit items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.24em] text-white">
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white text-footer">
-              <Activity className="h-4 w-4" />
-            </span>
-            TrafficScope
-          </div>
+          <Logo className="relative h-7 text-white" />
 
           <div className="relative my-10 flex flex-1 items-center">
             <div className="w-full rounded-2xl border border-white/15 bg-white/[0.07] p-5 shadow-2xl backdrop-blur-sm">
@@ -71,9 +68,7 @@ export default function Login() {
         {/* Login Box */}
         <div className="relative overflow-hidden w-full md:w-[50%] min-h-[85vh] px-8 py-10 sm:px-12 sm:py-14 flex flex-col justify-center bg-card text-card-foreground rounded-2xl border border-border/70 shadow-xl shadow-foreground/5">
           <div className="relative max-w-md mx-auto w-full">
-            <div className="mx-auto mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-brand/15 text-brand md:hidden">
-              <Activity className="h-6 w-6" />
-            </div>
+            <LogoLupa className="mx-auto mb-6 h-12 w-auto text-brand md:hidden" lineColor="var(--card)" />
             <h1 className="text-3xl font-bold tracking-tight text-foreground text-center">{t('login.welcome')}</h1>
             <p className="mt-3 text-sm leading-6 text-muted-foreground text-center">
               {t('login.subtitle')}
@@ -84,7 +79,7 @@ export default function Login() {
                 type="button"
                 variant="default"
                 onClick={() => void signInWithGoogle()}
-                className="w-full gap-2 py-3 h-auto rounded-full shadow-sm"
+                className="w-full gap-2 py-3 h-auto rounded-full border border-[#DADCE0] !bg-white !text-[#202124] shadow-sm hover:!bg-[#F1F3F4]"
               >
                 <svg className="h-5 w-5" viewBox="0 0 24 24" aria-hidden="true">
                   <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />

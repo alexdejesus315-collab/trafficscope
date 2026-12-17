@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useLanguage } from "../context/LanguageContext";
 import { LanguageSwitcher } from "../components/LanguageSwitcher";
+import LogoLupa from "../components/LogoLupa";
+import Logo from "../components/Logo";
 import {
   Activity,
   ArrowRight,
@@ -41,21 +43,11 @@ function useReveal() {
   return { ref, visible };
 }
 
-function Logo({ dark = false }) {
+function LandingLogo() {
   return (
     <a href="/" className="flex items-center gap-2.5 w-fit hover:opacity-80 transition-opacity">
-      <div className="h-8 w-8 rounded-lg bg-secondary flex items-center justify-center shrink-0">
-        <Activity className="h-4 w-4 text-secondary-foreground" />
-      </div>
-      <div className="leading-none">
-        <div
-          className={`font-semibold tracking-[0.18em] text-[13px] ${
-            "text-foreground"
-          }`}
-        >
-          TRAFFICSCOPE
-        </div>
-      </div>
+      <LogoLupa className="h-[14px] w-auto shrink-0 text-foreground sm:hidden" lineColor="var(--background)" />
+      <Logo className="hidden h-7 text-foreground sm:inline-block" />
     </a>
   );
 }
@@ -78,8 +70,8 @@ function NavBar() {
           : "bg-background/60 backdrop-blur-md border-transparent"
       }`}
     >
-      <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-        <Logo />
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+        <LandingLogo />
           <nav className="hidden md:flex items-center gap-1 text-[14px] text-foreground">
           <a href="#produto" className="rounded-full px-4 py-2 hover:!bg-muted hover:!text-link-hover transition-all duration-200">{t('landing.nav.product')}</a>
           <a href="#comparar" className="rounded-full px-4 py-2 hover:!bg-muted hover:!text-link-hover transition-all duration-200">{t('landing.nav.compare')}</a>
@@ -87,16 +79,17 @@ function NavBar() {
           <a href="/blog" className="rounded-full px-4 py-2 hover:!bg-muted hover:!text-link-hover transition-all duration-200">{t('landing.nav.blog')}</a>
           <a href="/noticias" className="rounded-full px-4 py-2 hover:!bg-muted hover:!text-link-hover transition-all duration-200">{t('landing.nav.news')}</a>
         </nav>
-        <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
   <LanguageSwitcher />
-  <a href="/login" className="inline-flex items-center gap-2 bg-popover text-popover-foreground hover:bg-muted text-[14px] font-medium pl-3 pr-4 py-2 rounded-full transition-all hover:-translate-y-px active:translate-y-0">
+        <a href="/login" aria-label={t('landing.nav.signup')} className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap border border-[#DADCE0] bg-white text-[#202124] hover:bg-[#F1F3F4] text-[14px] font-medium px-3 sm:pl-3 sm:pr-4 py-2 rounded-full transition-all hover:-translate-y-px active:translate-y-0">
     <svg className="h-4 w-4" viewBox="0 0 48 48">
       <path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12 c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24 c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"/>
       <path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039 l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"/>
       <path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36 c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"/>
       <path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571 c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24 C44,22.659,43.862,21.35,43.611,20.083z"/>
     </svg>
-    {t('landing.nav.signup')}
+    <span className="sm:hidden">Google</span>
+    <span className="hidden sm:inline">{t('landing.nav.signup')}</span>
   </a>
 </div>
       </div>
@@ -159,31 +152,31 @@ function MiniCompareDemo() {
 function Hero() {
   const { t } = useLanguage();
   return (
-    <section className="relative isolate overflow-hidden bg-footer text-white">
+    <section className="relative isolate overflow-hidden bg-footer text-background">
       <div aria-hidden="true" className="pointer-events-none absolute -right-28 -top-48 h-[34rem] w-[34rem] rounded-full border border-white/10" />
       <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-32 h-[26rem] w-[26rem] rounded-full border border-white/10" />
       <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 left-[35%] h-[32rem] w-[32rem] rounded-full bg-brand/10 blur-3xl" />
       <div className="relative max-w-6xl mx-auto px-6 pt-20 pb-16 grid md:grid-cols-2 gap-14 items-center">
         <div>
-          <div className="inline-flex items-center gap-2 text-[12px] font-medium text-white bg-white/10 border border-white/15 px-3 py-1.5 rounded-full mb-6">
+          <div className="inline-flex items-center gap-2 text-[12px] font-medium text-background bg-background/10 border border-background/15 px-3 py-1.5 rounded-full mb-6">
             <Activity className="h-3.5 w-3.5 text-brand" />
             {t('landing.hero.badge')}
           </div>
-          <h1 className="text-[40px] sm:text-[52px] leading-[1.05] font-semibold text-white tracking-tight mb-5">
+          <h1 className="text-[40px] sm:text-[52px] leading-[1.05] font-semibold text-background tracking-tight mb-5">
             {t('landing.hero.title')}
           </h1>
-          <p className="text-[17px] text-white/75 leading-relaxed mb-8 max-w-md">
+          <p className="text-[17px] text-background/80 leading-relaxed mb-8 max-w-md">
             {t('landing.hero.subtitle')}
           </p>
           <div className="flex flex-wrap items-center gap-4">
-            <a href="/login" className="inline-flex items-center gap-2 bg-brand hover:bg-[#21B09F] text-[#123832] font-semibold px-6 py-3.5 rounded-full shadow-lg shadow-black/15 transition-all hover:-translate-y-0.5 hover:shadow-xl active:translate-y-0">
+            <a href="/login" className="inline-flex items-center gap-2 bg-brand hover:bg-primary/90 text-primary-foreground font-semibold px-6 py-3.5 rounded-full shadow-lg shadow-black/15 transition-all hover:-translate-y-0.5 hover:shadow-xl active:translate-y-0">
               {t('landing.hero.ctaPrimary')} <ArrowRight className="h-4 w-4" />
             </a>
-            <a href="#comparar" className="inline-flex items-center gap-2 border border-white/40 bg-white/5 text-white font-medium px-6 py-3.5 rounded-full hover:bg-white/10 hover:border-white/70 transition-all">
+            <a href="#comparar" className="inline-flex items-center gap-2 border border-background/40 bg-background/5 text-background font-medium px-6 py-3.5 rounded-full hover:bg-background/10 hover:border-background/70 transition-all">
               {t('landing.hero.ctaSecondary')}
             </a>
           </div>
-          <p className="text-[12px] text-white/60 mt-4">
+          <p className="text-[12px] text-background/65 mt-4">
             {t('landing.hero.footnote')}
           </p>
         </div>
@@ -498,7 +491,7 @@ function Pricing() {
           }`}
           style={{ transitionDelay: "200ms" }}
         >
-          <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-brand text-[#202124] text-[11px] font-bold px-3 py-1 rounded-full">
+          <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-brand text-primary-foreground text-[11px] font-bold px-3 py-1 rounded-full">
             {t('landing.pricing.real.popular')}
           </div>
 
