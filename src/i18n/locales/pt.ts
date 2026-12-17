@@ -12,6 +12,8 @@ export const pt = {
   'pagination.next': 'Próxima página',
   'nav.generateArticle': 'Gerar Artigo',
   'nav.company': 'Empresa',
+  'nav.menu.open': 'Abrir menu',
+  'nav.menu.close': 'Fechar menu',
   'nav.testMode': 'Modo Teste',
   'nav.creditsShort': '{{count}} créditos',
   'nav.profile': 'Perfil',

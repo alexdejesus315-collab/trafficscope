@@ -12,6 +12,8 @@ export const en = {
   'pagination.next': 'Next page',
   'nav.generateArticle': 'Generate Article',
   'nav.company': 'Company',
+  'nav.menu.open': 'Open menu',
+  'nav.menu.close': 'Close menu',
   'nav.testMode': 'Test Mode',
   'nav.creditsShort': '{{count}} credits',
   'nav.profile': 'Profile',
