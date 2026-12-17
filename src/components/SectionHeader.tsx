@@ -8,7 +8,7 @@ import Logo from './Logo';
 type Section = 'blog' | 'news';
 
 interface SectionHeaderProps {
-  section: Section;
+  section?: Section;
   isTranslating?: boolean;
   actions?: ReactNode;
 }

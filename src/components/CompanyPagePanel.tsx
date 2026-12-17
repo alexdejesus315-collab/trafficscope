@@ -1,9 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { House } from 'lucide-react';
-import { useLanguage } from '../context/LanguageContext';
-import { LanguageSwitcher } from './LanguageSwitcher';
-import Logo from './Logo';
+import { SectionHeader } from './SectionHeader';
 
 interface CompanyPagePanelProps {
   title: string;
@@ -11,7 +7,6 @@ interface CompanyPagePanelProps {
 }
 
 export function CompanyPagePanel({ title, children }: CompanyPagePanelProps) {
-  const { t } = useLanguage();
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
@@ -25,25 +20,7 @@ export function CompanyPagePanel({ title, children }: CompanyPagePanelProps) {
         isVisible ? 'opacity-100' : 'opacity-0'
       }`}
     >
-      {/* Header igual ao Blog */}
-      <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-md border-b border-border/50">
-        <div className="max-w-6xl mx-auto px-4 h-16 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center">
-          <Link to="/" className="flex min-w-0 items-center text-foreground">
-            <Logo className="h-5 text-foreground" />
-          </Link>
-          <Link
-            to="/"
-            aria-label={t('companyPanel.home', 'Página inicial')}
-            title={t('companyPanel.home', 'Página inicial')}
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-muted-foreground hover:text-foreground hover:bg-muted transition-colors"
-          >
-            <House className="h-4 w-4" />
-          </Link>
-          <div className="flex min-w-0 justify-end">
-            <LanguageSwitcher />
-          </div>
-        </div>
-      </header>
+      <SectionHeader />
 
       <main className="max-w-3xl mx-auto px-4 py-10 md:py-14">
         <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-8">
