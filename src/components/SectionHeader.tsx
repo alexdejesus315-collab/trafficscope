@@ -90,7 +90,7 @@ export function SectionHeader({ section, isTranslating = false, actions }: Secti
             <LanguageSwitcher />
           </div>
 
-          <div className="relative lg:hidden">
+          <div className="relative">
             <button
               ref={menuToggleRef}
               type="button"
@@ -108,7 +108,7 @@ export function SectionHeader({ section, isTranslating = false, actions }: Secti
                 ref={menuRef}
                 className="absolute right-0 top-[calc(100%+10px)] z-50 w-[260px] overflow-hidden rounded-2xl bg-popover p-2 animate-in fade-in slide-in-from-top-1 duration-150"
               >
-                <div className="px-2 pt-1 pb-2">
+                <div className="px-2 pt-1 pb-2 lg:hidden">
                   <LanguageSwitcher />
                 </div>
                 <div className="mt-1 border-t border-border pt-1">
